@@ -142,7 +142,7 @@ public struct ProgressRingView: View {
                     let end = start + Angle(degrees: 360 * Double(safePercent) / 100.0)
                     arc.addArc(center: CGPoint(x: size.width / 2, y: size.height / 2),
                                radius: (min(size.width, size.height) - stroke) / 2,
-                               startAngle: start.radians, endAngle: end.radians, clockwise: false)
+                               startAngle: start, endAngle: end, clockwise: false)
                     context.stroke(arc, with: .color(ringColor), lineWidth: stroke)
                 }
             }
