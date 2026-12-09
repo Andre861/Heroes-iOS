@@ -80,7 +80,8 @@ public struct HeroListView: View {
     }
 
     private var headerBar: some View {
-        HStack(spacing: 8) {
+        let heroes = repository.heroes
+        return HStack(spacing: 8) {
             Text("Heroes of Jamaica")
                 .font(.heroTitleLarge.weight(.black))
                 .foregroundStyle(Color.themePrimary)
