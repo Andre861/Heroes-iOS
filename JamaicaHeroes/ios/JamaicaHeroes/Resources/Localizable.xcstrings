@@ -1,0 +1,26 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "portrait.credit.jis": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jamaica Information Service"
+          }
+        }
+      }
+    },
+    "portrait.credit.artist": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Illustrated portrait"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

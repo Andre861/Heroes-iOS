@@ -1,0 +1,8 @@
+# Build outputs and local SDK config
+.gradle/
+build/
+local.properties
+.verify/*.xml
+.verify/*.png
+*.iml
+.idea/

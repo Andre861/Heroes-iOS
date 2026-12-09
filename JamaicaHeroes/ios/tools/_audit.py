@@ -1,0 +1,16 @@
+import pathlib
+root = pathlib.Path(r"C:\Users\Admin\Projects\Heroes\JamaicaHeroes\ios")
+for p in sorted(root.rglob("*.swift")):
+    t = p.read_text(encoding="utf-8", errors="replace")
+    print(f"{p.relative_to(root)} obs={'@Observable' in t} braceBal={t.count('{')-t.count('}')} parenBal={t.count('(')-t.count(')')} lines={t.count(chr(10))+1}")
+print("---REPO HEAD---")
+print((root / "Packages/HeroesCore/Sources/HeroesCore/Data/HeroRepository.swift").read_text(encoding="utf-8")[:1500])
+print("---THEME FONT EXT---")
+th = (root / "JamaicaHeroes/Shared/Theme/HeroTheme.swift").read_text(encoding="utf-8")
+i = th.find("extension Font")
+print(th[i:i+1200])
+print("---STORY VM HEAD---")
+st = (root / "JamaicaHeroes/Features/StoryPlayer/StoryPlayerView.swift").read_text(encoding="utf-8")
+print(st[:1800])
+print("---APPROUTER---")
+print((root / "JamaicaHeroes/App/AppRouter.swift").read_text(encoding="utf-8"))

@@ -1,0 +1,284 @@
+{
+  ".verify/collect-badges.ps1": {
+    "mtime": 1796773401.994923,
+    "seen": 1796775769.6828187,
+    "ast_hash": "455f9ab51271dbc09a9b01c33cdb2a1f",
+    "semantic_hash": ""
+  },
+  ".verify/reset-check.ps1": {
+    "mtime": 1796773779.0167081,
+    "seen": 1796775769.6828272,
+    "ast_hash": "892e0e42559d9a781265902dce96d66f",
+    "semantic_hash": ""
+  },
+  ".verify/settings-patois.ps1": {
+    "mtime": 1796773660.9237833,
+    "seen": 1796775769.6828315,
+    "ast_hash": "a8a61be122d2603580e431e6e6db3552",
+    "semantic_hash": ""
+  },
+  "app/build.gradle.kts": {
+    "mtime": 1796772515.5292857,
+    "seen": 1796775769.6828349,
+    "ast_hash": "a64b5d9a5b43008967cedb021b3baba3",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/jamaica/heroes/JamaicaHeroesApp.kt": {
+    "mtime": 1796772453.7336516,
+    "seen": 1796775769.682838,
+    "ast_hash": "3d1859180fd33fd174fcb095e699f3df",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/jamaica/heroes/MainActivity.kt": {
+    "mtime": 1796772453.985294,
+    "seen": 1796775769.682841,
+    "ast_hash": "13b8fde0f03c8f5bcf02a54fc71ffb0a",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/jamaica/heroes/navigation/HeroesNavHost.kt": {
+    "mtime": 1796772454.268402,
+    "seen": 1796775769.6828442,
+    "ast_hash": "6f3dbd829ea80bb1beac2a961da40c27",
+    "semantic_hash": ""
+  },
+  "build.gradle.kts": {
+    "mtime": 1796772109.894462,
+    "seen": 1796775769.6828468,
+    "ast_hash": "c2fd3055667638a45d2745b0172cee2f",
+    "semantic_hash": ""
+  },
+  "core/build.gradle.kts": {
+    "mtime": 1796772235.4662807,
+    "seen": 1796775769.6828496,
+    "ast_hash": "b4632b68ff1028d0c3717bbe9a456545",
+    "semantic_hash": ""
+  },
+  "core/src/main/java/com/jamaica/heroes/core/HeroesRoster.kt": {
+    "mtime": 1796778515.3020985,
+    "seen": 1796779069.942153,
+    "ast_hash": "90969846db02a9c9dd566553b9ca1c52",
+    "semantic_hash": ""
+  },
+  "core/src/main/java/com/jamaica/heroes/core/data/HeroRepository.kt": {
+    "mtime": 1796772334.0586696,
+    "seen": 1796775769.6828547,
+    "ast_hash": "447afac8c36bd02d068497103d5a4d95",
+    "semantic_hash": ""
+  },
+  "core/src/main/java/com/jamaica/heroes/core/data/ProgressDataStore.kt": {
+    "mtime": 1796772333.8088865,
+    "seen": 1796775769.6828575,
+    "ast_hash": "2eafea1d0a9fa0f776e2b956a3b74f60",
+    "semantic_hash": ""
+  },
+  "core/src/main/java/com/jamaica/heroes/core/di/CoreModule.kt": {
+    "mtime": 1796772334.294041,
+    "seen": 1796775769.6828601,
+    "ast_hash": "b30e2fcafa833bb61d19675bc452eaad",
+    "semantic_hash": ""
+  },
+  "core/src/main/java/com/jamaica/heroes/core/model/Hero.kt": {
+    "mtime": 1796777678.648941,
+    "seen": 1796779069.9421864,
+    "ast_hash": "d83eb0b4e055233529f65dfb14093d1e",
+    "semantic_hash": ""
+  },
+  "core/src/main/java/com/jamaica/heroes/core/model/Progress.kt": {
+    "mtime": 1796772333.587455,
+    "seen": 1796775769.6828651,
+    "ast_hash": "7b4285f9a7e4a19cf42186e07f496f0c",
+    "semantic_hash": ""
+  },
+  "core/src/test/java/com/jamaica/heroes/core/HeroesRosterTest.kt": {
+    "mtime": 1796777968.5799582,
+    "seen": 1796779069.942197,
+    "ast_hash": "e48670108275ac36a5850ba447ef6619",
+    "semantic_hash": ""
+  },
+  "core/src/test/java/com/jamaica/heroes/core/model/ProgressTest.kt": {
+    "mtime": 1796773714.5131788,
+    "seen": 1796775769.6828704,
+    "ast_hash": "d68683845b73586e5846a8b06aa4622b",
+    "semantic_hash": ""
+  },
+  "feature/hero_list/build.gradle.kts": {
+    "mtime": 1796772499.110373,
+    "seen": 1796775769.6828725,
+    "ast_hash": "37b3cdd853b51b6b9d90fb2ab629614d",
+    "semantic_hash": ""
+  },
+  "feature/hero_list/src/main/java/com/jamaica/heroes/feature/hero_list/HeroListScreen.kt": {
+    "mtime": 1796777968.5769591,
+    "seen": 1796779069.9422143,
+    "ast_hash": "ec27135e20c234f9553aca26b66777b6",
+    "semantic_hash": ""
+  },
+  "feature/hero_list/src/main/java/com/jamaica/heroes/feature/hero_list/HeroListViewModel.kt": {
+    "mtime": 1796772396.7032337,
+    "seen": 1796775769.6828778,
+    "ast_hash": "0446213f878407615256b18f4c2dafb0",
+    "semantic_hash": ""
+  },
+  "feature/rewards/build.gradle.kts": {
+    "mtime": 1796772499.1168952,
+    "seen": 1796775769.6828802,
+    "ast_hash": "11cd9a284859b741bac99288fc6d1a88",
+    "semantic_hash": ""
+  },
+  "feature/rewards/src/main/java/com/jamaica/heroes/feature/rewards/RewardsScreen.kt": {
+    "mtime": 1796774188.4549756,
+    "seen": 1796775769.6828828,
+    "ast_hash": "8646458e31338ef3443603a07926c324",
+    "semantic_hash": ""
+  },
+  "feature/rewards/src/main/java/com/jamaica/heroes/feature/rewards/RewardsViewModel.kt": {
+    "mtime": 1796772446.1513126,
+    "seen": 1796775769.682886,
+    "ast_hash": "41771295cdf136352e85970781fb1bca",
+    "semantic_hash": ""
+  },
+  "feature/settings/build.gradle.kts": {
+    "mtime": 1796772499.1208982,
+    "seen": 1796775769.6828885,
+    "ast_hash": "1f1bcb5f6cf1c30da15d522d5a669a19",
+    "semantic_hash": ""
+  },
+  "feature/settings/src/main/java/com/jamaica/heroes/feature/settings/SettingsScreen.kt": {
+    "mtime": 1796774188.7385066,
+    "seen": 1796775769.682891,
+    "ast_hash": "4c14a0afc44332b94cae3803892f2672",
+    "semantic_hash": ""
+  },
+  "feature/settings/src/main/java/com/jamaica/heroes/feature/settings/SettingsViewModel.kt": {
+    "mtime": 1796772446.6761847,
+    "seen": 1796775769.6828935,
+    "ast_hash": "033efb8f998fbe4d38c41ca269c14881",
+    "semantic_hash": ""
+  },
+  "feature/story_player/build.gradle.kts": {
+    "mtime": 1796772499.1138995,
+    "seen": 1796775769.6828961,
+    "ast_hash": "95cffc339b21502d48bde1f6497757f6",
+    "semantic_hash": ""
+  },
+  "feature/story_player/src/main/java/com/jamaica/heroes/feature/story_player/StoryPlayerScreen.kt": {
+    "mtime": 1796777968.5779624,
+    "seen": 1796779069.942265,
+    "ast_hash": "ca60e3c3e59cd3560bd19136a89d702b",
+    "semantic_hash": ""
+  },
+  "feature/story_player/src/main/java/com/jamaica/heroes/feature/story_player/StoryPlayerViewModel.kt": {
+    "mtime": 1796772418.8969002,
+    "seen": 1796775769.682901,
+    "ast_hash": "40d8d3e3a22c68890686d98af2f57df4",
+    "semantic_hash": ""
+  },
+  "gradlew": {
+    "mtime": 1796772540.319832,
+    "seen": 1796775769.6829035,
+    "ast_hash": "1b55ea5b0e5fc1eb95371fb67272795f",
+    "semantic_hash": ""
+  },
+  "settings.gradle.kts": {
+    "mtime": 1796772109.3824673,
+    "seen": 1796775769.6829062,
+    "ast_hash": "17710f79621b97da4b52175cff1d8e9d",
+    "semantic_hash": ""
+  },
+  "shared/build.gradle.kts": {
+    "mtime": 1796772236.1204123,
+    "seen": 1796775769.6829085,
+    "ast_hash": "9684bd87d5277440589fe13ad66464b5",
+    "semantic_hash": ""
+  },
+  "shared/src/main/java/com/jamaica/heroes/shared/artwork/HeroArtwork.kt": {
+    "mtime": 1796772691.3688395,
+    "seen": 1796775769.682911,
+    "ast_hash": "344df5c1b17788e63d41feb44f19f424",
+    "semantic_hash": ""
+  },
+  "shared/src/main/java/com/jamaica/heroes/shared/artwork/HeroPortrait.kt": {
+    "mtime": 1796778515.304095,
+    "seen": 1796779069.9423022,
+    "ast_hash": "af32619764000eb0b9a94cac81a60b17",
+    "semantic_hash": ""
+  },
+  "shared/src/main/java/com/jamaica/heroes/shared/audio/Narrator.kt": {
+    "mtime": 1796772366.7862234,
+    "seen": 1796775769.682916,
+    "ast_hash": "63df4897788cdde533b97cee4d4be503",
+    "semantic_hash": ""
+  },
+  "shared/src/main/java/com/jamaica/heroes/shared/theme/JamaicaHeroesTheme.kt": {
+    "mtime": 1796772366.3149352,
+    "seen": 1796775769.6829183,
+    "ast_hash": "d4c2a67a609cfc411157743dc9e07acd",
+    "semantic_hash": ""
+  },
+  "shared/src/main/java/com/jamaica/heroes/shared/ui/Components.kt": {
+    "mtime": 1796772380.5114367,
+    "seen": 1796775769.6829212,
+    "ast_hash": "f449e5ef23e8beebd1908a8618732585",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1796778928.4005284,
+    "seen": 1796779069.9423294,
+    "ast_hash": "dca70168371005ab71591b4b656f01c4",
+    "semantic_hash": ""
+  },
+  "shared/src/main/res/drawable-nodpi/portrait_bogle.jpg": {
+    "mtime": 1796775416.2403283,
+    "seen": 1796775769.6829262,
+    "ast_hash": "f775ae431c242c28c2d98c78d9ddca27",
+    "semantic_hash": ""
+  },
+  "shared/src/main/res/drawable-nodpi/portrait_bustamante.jpg": {
+    "mtime": 1796775416.446882,
+    "seen": 1796775769.6829286,
+    "ast_hash": "3ceaf1d3cab6b380515b7649337b0e23",
+    "semantic_hash": ""
+  },
+  "shared/src/main/res/drawable-nodpi/portrait_garvey.jpg": {
+    "mtime": 1796775415.9703252,
+    "seen": 1796775769.6829312,
+    "ast_hash": "f980cab89a5603285906a648d7a1ceb0",
+    "semantic_hash": ""
+  },
+  "shared/src/main/res/drawable-nodpi/portrait_gordon.jpg": {
+    "mtime": 1796775416.0665398,
+    "seen": 1796775769.6829336,
+    "ast_hash": "5b03a3a21ab8dafe27840537f687a8f7",
+    "semantic_hash": ""
+  },
+  "shared/src/main/res/drawable-nodpi/portrait_manley.jpg": {
+    "mtime": 1796775416.3476264,
+    "seen": 1796775769.682936,
+    "ast_hash": "8682b58f9d31f7beec23caf9054df316",
+    "semantic_hash": ""
+  },
+  "shared/src/main/res/drawable-nodpi/portrait_nanny.jpg": {
+    "mtime": 1796775415.7262962,
+    "seen": 1796775769.6829393,
+    "ast_hash": "be1769ac01418ed174c9a6a0171fac11",
+    "semantic_hash": ""
+  },
+  "shared/src/main/res/drawable-nodpi/portrait_sharpe.jpg": {
+    "mtime": 1796775415.8532503,
+    "seen": 1796775769.6829417,
+    "ast_hash": "ad71fe2dbcc7b39bc9880d3d026b8864",
+    "semantic_hash": ""
+  },
+  "shared/src/main/java/com/jamaica/heroes/shared/ui/PortraitSpread.kt": {
+    "mtime": 1796777679.445921,
+    "seen": 1796779069.9423242,
+    "ast_hash": "1e587f5d3ae081234aeea091bfa77269",
+    "semantic_hash": ""
+  },
+  "docs/content-sources.md": {
+    "mtime": 1796778874.9773188,
+    "seen": 1796779069.9423337,
+    "ast_hash": "6d938bbbca2a65a613e4fb61f56aaf9e",
+    "semantic_hash": ""
+  }
+}

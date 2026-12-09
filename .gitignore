@@ -1,0 +1,16 @@
+# Nebula / local tooling
+.nebula/
+__pycache__/
+*.pyc
+
+# Android (JamaicaHeroes) — already ignored inside JamaicaHeroes/.gitignore if present
+.gradle/
+**/build/
+local.properties
+
+# iOS build output (XcodeGen regenerates the .xcodeproj)
+JamaicaHeroes/ios/JamaicaHeroes.xcodeproj/
+JamaicaHeroes/ios/build/
+JamaicaHeroes/ios/Payload/
+JamaicaHeroes/ios/*.ipa
+JamaicaHeroes/ios/*.ipa.sha256

@@ -1,0 +1,82 @@
+name: iOS Unsigned IPA
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "JamaicaHeroes/ios/**"
+      - ".github/workflows/ios-ipa.yml"
+
+jobs:
+  build-ipa:
+    runs-on: macos-14
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          sudo xcode-select -s /Applications/Xcode_15.4.app || sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | head -1)"
+          xcodebuild -version
+          swift --version
+
+      - name: Test HeroesCore package
+        working-directory: JamaicaHeroes/ios/Packages/HeroesCore
+        run: swift test
+
+      - name: Install XcodeGen
+        run: brew install xcodegen || mint install yonaskolb/XcodeGen || true
+        continue-on-error: true
+
+      - name: Generate Xcode project
+        working-directory: JamaicaHeroes/ios
+        run: |
+          if command -v xcodegen >/dev/null 2>&1; then
+            xcodegen generate --spec project.yml
+          else
+            echo "xcodegen missing, trying tuist / manual fallback"
+            exit 1
+          fi
+          ls -la
+
+      - name: Build unsigned IPA (device arm64)
+        working-directory: JamaicaHeroes/ios
+        run: |
+          set -e
+          xcodebuild \
+            -project JamaicaHeroes.xcodeproj \
+            -scheme JamaicaHeroes \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            build
+
+          APP=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -1)
+          echo "Built app: $APP"
+          test -n "$APP"
+
+          rm -rf Payload
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          # Strip signature remnants so sideload tools (AltStore/SideStore/TrollStore) can re-sign
+          find Payload -name "_CodeSignature" -type d -prune -exec rm -rf {} + || true
+          find Payload -name "*.dSYM" -prune -exec rm -rf {} + || true
+          zip -qry JamaicaHeroes-unsigned.ipa Payload
+          ls -lh JamaicaHeroes-unsigned.ipa
+          unzip -l JamaicaHeroes-unsigned.ipa | head -40
+
+      - name: Hash IPA
+        working-directory: JamaicaHeroes/ios
+        run: shasum -a 256 JamaicaHeroes-unsigned.ipa | tee JamaicaHeroes-unsigned.ipa.sha256
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: JamaicaHeroes-unsigned-ipa
+          path: |
+            JamaicaHeroes/ios/JamaicaHeroes-unsigned.ipa
+            JamaicaHeroes/ios/JamaicaHeroes-unsigned.ipa.sha256
+          if-no-files-found: error

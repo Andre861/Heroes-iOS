@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="jis_portrait_credit">Source: Jamaica Information Service</string>
+    <string name="jis_portrait_description">Portrait of %1$s, from the Jamaica Information Service</string>
+    <string name="jis_likeness_credit">Historical likeness · Jamaica Information Service</string>
+    <string name="jis_likeness_description">Historical likeness of %1$s, from the Jamaica Information Service</string>
+</resources>
