@@ -1,135 +1,129 @@
 import HeroesCore
 import SwiftUI
 
-/// Home / hero carousel — 1:1 port of Android HeroListScreen.
+/// Home / hero carousel — 1:1 port of Android HeroListScreen:
+/// a swipeable pager of full JIS portraits (PortraitSpread) with the hero
+/// name below, a "Listen to the story" button, prev/next buttons and dots.
 public struct HeroListView: View {
     @Environment(HeroRepository.self) private var repository
     @Environment(AppRouter.self) private var router
+    @State private var page: Int = 0
 
     public init() {}
 
     public var body: some View {
-        ScrollView {
-            VStack(spacing: 20) {
-                header
-                JamaicaRibbonView()
-                progressCard
-                heroCards
+        let heroes = repository.heroes
+        let safePage = min(max(page, 0), max(heroes.count - 1, 0))
+        let currentHero = heroes.indices.contains(safePage) ? heroes[safePage] : nil
+        let completed = currentHero.map { repository.progress.isCompleted($0.id) } ?? false
+
+        VStack(spacing: 0) {
+            headerBar
+
+            TabView(selection: Binding(
+                get: { safePage },
+                set: { page = $0 }
+            )) {
+                ForEach(Array(heroes.enumerated()), id: \.element.id) { index, hero in
+                    PortraitSpreadView(
+                        hero: hero,
+                        detailReserve: 94,
+                        onPortraitTap: { router.openHero(hero.id) }
+                    ) {
+                        heroName(hero)
+                    }
+                    .tag(index)
+                }
             }
-            .padding(20)
-            .frame(maxWidth: 900)
-            .frame(maxWidth: .infinity)
+            .tabViewStyle(.page(indexDisplayMode: .never))
+            .frame(minHeight: 0, maxHeight: .infinity)
+
+            if let currentHero {
+                VStack(spacing: 6) {
+                    BigKidButton(
+                        text: completed ? "Listen again" : "Listen to the story",
+                        emoji: "🎧"
+                    ) { router.openHero(currentHero.id) }
+                        .frame(maxWidth: 540)
+
+                    HStack(spacing: 12) {
+                        TonalIconButton(icon: "ic_kid_back", label: "Previous hero", enabled: safePage > 0) {
+                            withAnimation { page = safePage - 1 }
+                        }
+                        VStack(spacing: 4) {
+                            HStack(spacing: 6) {
+                                ForEach(heroes.indices, id: \.self) { index in
+                                    Circle()
+                                        .fill(index == safePage ? Color.themePrimary : Color.themeOutline)
+                                        .frame(width: index == safePage ? 11 : 7, height: index == safePage ? 11 : 7)
+                                        .accessibilityHidden(true)
+                                }
+                            }
+                            Text("Hero \(safePage + 1) of \(heroes.count)")
+                                .font(.heroLabelLarge)
+                                .foregroundStyle(Color.themeOnSurfaceVariant)
+                        }
+                        .frame(maxWidth: .infinity)
+                        TonalIconButton(icon: "ic_kid_next", label: "Next hero", enabled: safePage < heroes.count - 1) {
+                            withAnimation { page = safePage + 1 }
+                        }
+                    }
+                    .frame(maxWidth: 540)
+                }
+                .padding(.horizontal, 14)
+                .padding(.bottom, 8)
+                .frame(maxWidth: .infinity)
+            }
         }
         .background(Color.themeBackground)
-        .navigationTitle("Heroes of Jamaica")
-        .navigationBarTitleDisplayMode(.large)
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                HStack(spacing: 12) {
-                    Button { router.openRewards() } label: {
-                        Image(systemName: "trophy.fill")
-                    }
-                    .accessibilityLabel("My badges")
-                    Button { router.openSettings() } label: {
-                        Image(systemName: "gearshape.fill")
-                    }
-                    .accessibilityLabel("Settings")
-                }
-            }
-        }
+        .navigationBarTitleDisplayMode(.inline)
     }
 
-    private var header: some View {
-        VStack(spacing: 8) {
-            Text("🇯🇲").font(.system(size: 56)).accessibilityHidden(true)
-            Text("Meet Jamaica's Heroes!")
-                .font(.heroHeadlineLarge)
+    private var headerBar: some View {
+        HStack(spacing: 8) {
+            Text("Heroes of Jamaica")
+                .font(.heroTitleLarge.weight(.black))
+                .foregroundStyle(Color.themePrimary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityAddTraits(.isHeader)
+            Button { router.openRewards() } label: {
+                Image("ic_kid_star")
+                    .renderingMode(.template)
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 24, height: 24)
+                    .frame(width: 48, height: 48)
+            }
+            .buttonStyle(.plain)
+            .foregroundStyle(Color.themePrimary)
+            .accessibilityLabel("My badges")
+            Button { router.openSettings() } label: {
+                Image("ic_kid_settings")
+                    .renderingMode(.template)
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 24, height: 24)
+                    .frame(width: 48, height: 48)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Grown-ups: settings")
+        }
+        .padding(.leading, 16)
+        .padding(.trailing, 8)
+        .padding(.top, 4)
+    }
+
+    private func heroName(_ hero: Hero) -> some View {
+        VStack(spacing: 2) {
+            Text(hero.heroine ? "National Heroine" : "National Hero")
+                .font(.heroLabelLarge)
+                .foregroundStyle(Color.themePrimary)
+            Text(hero.title)
+                .font(.heroHeadlineMedium.weight(.black))
                 .foregroundStyle(Color.themeOnBackground)
                 .multilineTextAlignment(.center)
-            Text("Tap a hero to hear their story and earn a badge.")
-                .font(.heroBodyLarge)
-                .foregroundStyle(Color.themeOnSurfaceVariant)
-                .multilineTextAlignment(.center)
+                .accessibilityAddTraits(.isHeader)
         }
-    }
-
-    private var progressCard: some View {
-        HStack(spacing: 20) {
-            ProgressRingView(
-                percent: repository.progress.percent,
-                completed: repository.progress.completedCount,
-                total: repository.progress.totalCount
-            )
-            .background(Circle().fill(Color.heroGreen))
-            VStack(alignment: .leading, spacing: 8) {
-                Text(repository.progress.allComplete ? "You did it! 🎉" : "Collect all 7 badges!")
-                    .font(.heroTitleLarge)
-                    .foregroundStyle(Color.themeOnSurface)
-                Text(repository.progress.allComplete
-                     ? "You finished every story. The parade is ready!"
-                     : "Finish a story to earn its badge.")
-                    .font(.heroBodyMedium)
-                    .foregroundStyle(Color.themeOnSurfaceVariant)
-                if !repository.progress.allComplete {
-                    BigKidButton(text: "My badges", emoji: "🏆") { router.openRewards() }
-                } else {
-                    BigKidButton(text: "Join the parade!", emoji: "🎺") { router.openRewards() }
-                }
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-        }
-        .padding(20)
-        .background(Color.themeSurface)
-        .clipShape(RoundedRectangle(cornerRadius: 24))
-        .overlay(RoundedRectangle(cornerRadius: 24).stroke(Color.themeOutlineVariant, lineWidth: 1))
-    }
-
-    private var heroCards: some View {
-        VStack(spacing: 16) {
-            ForEach(repository.heroes) { hero in
-                heroCard(hero)
-            }
-        }
-    }
-
-    private func heroCard(_ hero: Hero) -> some View {
-        let earned = repository.progress.isCompleted(hero.id)
-        return Button { router.openHero(hero.id) } label: {
-            HStack(spacing: 16) {
-                SceneThumbView(scene: hero.scenes[0], symbolSize: 44)
-                    .frame(width: 76, height: 76)
-                    .clipShape(Circle())
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(hero.displayName)
-                        .font(.heroTitleMedium)
-                        .foregroundStyle(Color.themeOnSurface)
-                        .lineLimit(1)
-                    Text(hero.title)
-                        .font(.heroBodyMedium)
-                        .foregroundStyle(Color.themeOnSurfaceVariant)
-                        .lineLimit(2)
-                    BadgeChipView(symbol: hero.badgeSymbol, name: hero.badgeName, earned: earned)
-                }
-                Spacer(minLength: 0)
-                VStack(spacing: 8) {
-                    if earned {
-                        Image(systemName: "checkmark.seal.fill")
-                            .font(.system(size: 32))
-                            .foregroundStyle(Color.heroGreen)
-                    }
-                    Image(systemName: "chevron.right")
-                        .foregroundStyle(Color.themeOnSurfaceVariant)
-                }
-            }
-            .padding(16)
-            .background(Color.themeSurface)
-            .clipShape(RoundedRectangle(cornerRadius: 24))
-            .overlay(
-                RoundedRectangle(cornerRadius: 24)
-                    .stroke(earned ? Color.heroGold : Color.themeOutlineVariant, lineWidth: earned ? 2 : 1)
-            )
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel("\(hero.displayName). \(hero.title). \(earned ? "Badge earned: \(hero.badgeName)" : "Tap to hear the story")")
+        .frame(maxWidth: .infinity)
     }
 }

@@ -43,6 +43,13 @@ public final class StoryPlayerViewModel {
         isPlaying = false
     }
 
+    public func replayNarration() {
+        guard repository.narrationEnabled else { return }
+        let language: StorySpeech = repository.language == .patois ? .patois : .english
+        isPlaying = true
+        narrator.speak(text: hero.caption(for: scene, language: repository.language), language: language)
+    }
+
     public func goNext() {
         stop()
         if isLastPage { finishStory() } else { pageIndex += 1; pageIndexChanged() }
@@ -89,7 +96,10 @@ public final class StoryPlayerViewModel {
     public func shutdown() { narrator.shutdown() }
 }
 
-/// Four-page bilingual story reader with on-device narration and read-along captions.
+/// Four-page bilingual story reader with on-device narration and read-along
+/// captions — 1:1 port of Android StoryPlayerScreen. Every page shows the
+/// full JIS portrait (PortraitSpread) with the page label and, when captions
+/// are on, the caption card beneath it.
 public struct StoryPlayerView: View {
     public let heroId: String
     @Environment(HeroRepository.self) private var repository
@@ -108,7 +118,7 @@ public struct StoryPlayerView: View {
             }
         }
         .background(Color.themeBackground)
-        .navigationTitle(repository.hero(byId: heroId)?.displayName ?? "Story")
+        .navigationTitle(repository.hero(byId: heroId)?.name ?? "Story")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             guard viewModel == nil, let hero = repository.hero(byId: heroId) else { return }
@@ -119,16 +129,44 @@ public struct StoryPlayerView: View {
         .onDisappear {
             viewModel?.stop()
         }
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                HStack(spacing: 4) {
+                    Button {
+                        repository.setLanguage(repository.language == .patois ? .english : .patois)
+                    } label: {
+                        Text(repository.language == .patois ? "EN" : "PAT")
+                            .font(.heroLabelLarge.weight(.bold))
+                            .frame(minWidth: 48, minHeight: 48)
+                    }
+                    .accessibilityLabel(repository.language == .patois ? "Switch to English" : "Switch to Jamaican Patois")
+                    .accessibilityValue(repository.language == .patois ? "Jamaican Patois" : "English")
+
+                    Button {
+                        repository.setCaptionsEnabled(!repository.captionsEnabled)
+                    } label: {
+                        Image(repository.captionsEnabled ? "ic_kid_captions" : "ic_kid_captions_off")
+                            .renderingMode(.template)
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                            .frame(width: 24, height: 24)
+                            .frame(width: 48, height: 48)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Captions")
+                    .accessibilityAddTraits(repository.captionsEnabled ? [.isButton, .isSelected] : .isButton)
+                }
+            }
+        }
     }
 
     @ViewBuilder
     private func content(hero: Hero, vm: StoryPlayerViewModel) -> some View {
         ZStack {
-            VStack(spacing: 16) {
+            VStack(spacing: 0) {
                 pager(hero: hero, vm: vm)
                 controls(hero: hero, vm: vm)
             }
-            .padding(16)
 
             if vm.showBadge {
                 BadgeEarnedOverlay(hero: hero, vm: vm) { router.openRewardsReplacingStory() }
@@ -142,67 +180,80 @@ public struct StoryPlayerView: View {
             set: { vm.goToPage($0) }
         )) {
             ForEach(Array(hero.scenes.enumerated()), id: \.offset) { index, scene in
-                VStack(spacing: 16) {
-                    HeroArtworkView(scene: scene, description: hero.caption(for: scene, language: repository.language))
-                        .frame(maxWidth: .infinity)
-                        .aspectRatio(4.0 / 3.0, contentMode: .fit)
-                        .clipShape(RoundedRectangle(cornerRadius: 24))
-                    if repository.captionsEnabled {
-                        Text(hero.caption(for: scene, language: repository.language))
-                            .font(.heroBodyLarge.weight(.semibold))
-                            .foregroundStyle(Color.themeOnSurface)
-                            .multilineTextAlignment(.center)
-                            .padding(.horizontal, 8)
+                PortraitSpreadView(
+                    hero: hero,
+                    detailReserve: repository.captionsEnabled ? 132 : 38
+                ) {
+                    VStack(spacing: 8) {
+                        Text("Page \(scene.page) of \(hero.scenes.count)")
+                            .font(.heroLabelLarge)
+                            .foregroundStyle(Color.themePrimary)
+                        if repository.captionsEnabled {
+                            Text(hero.caption(for: scene, language: repository.language))
+                                .font(.heroBodyLarge)
+                                .foregroundStyle(Color.themeOnSurfaceVariant)
+                                .multilineTextAlignment(.leading)
+                                .frame(maxWidth: 540)
+                                .padding(.horizontal, 14)
+                                .padding(.vertical, 10)
+                                .background(Color.themeSurfaceVariant)
+                                .clipShape(RoundedRectangle(cornerRadius: 16))
+                        }
                     }
-                    Text("Page \(scene.page) of \(hero.scenes.count)")
-                        .font(.heroLabelMedium)
-                        .foregroundStyle(Color.themeOnSurfaceVariant)
+                    .frame(maxWidth: .infinity)
                 }
-                .padding(20)
-                .background(Color.themeSurface)
-                .clipShape(RoundedRectangle(cornerRadius: 28))
                 .tag(index)
             }
         }
-        .tabViewStyle(.page(indexDisplayMode: .always))
-        .frame(maxWidth: 900)
-        .frame(maxWidth: .infinity)
+        .tabViewStyle(.page(indexDisplayMode: .never))
+        .frame(minHeight: 0, maxHeight: .infinity)
     }
 
     private func controls(hero: Hero, vm: StoryPlayerViewModel) -> some View {
-        VStack(spacing: 12) {
-            HStack(spacing: 20) {
-                roundButton(systemName: "backward.fill", label: "Back", enabled: !vm.isFirstPage) { vm.goPrevious() }
-                roundButton(systemName: vm.isPlaying ? "stop.fill" : "play.fill",
-                            label: vm.isPlaying ? "Stop reading" : "Read to me",
-                            enabled: repository.narrationEnabled) {
-                    vm.isPlaying ? vm.stop() : vm.playCurrentPage()
-                }
-                roundButton(systemName: "forward.fill", label: vm.isLastPage ? "Finish" : "Next", enabled: true) { vm.goNext() }
-            }
-            if vm.isLastPage {
-                BigKidButton(text: "🎉 Finish story", emoji: nil) { vm.goNext() }
-                    .frame(maxWidth: 520)
-            }
-            Text(repository.language == .patois ? "🇯🇲 Patois" : "🇬🇧 English")
-                .font(.heroLabelMedium)
-                .foregroundStyle(Color.themeOnSurfaceVariant)
-        }
-    }
+        let narrationOn = repository.narrationEnabled
+        return HStack(spacing: 6) {
+            TonalIconButton(icon: "ic_kid_back", label: "Previous page", enabled: !vm.isFirstPage) { vm.goPrevious() }
 
-    private func roundButton(systemName: String, label: String, enabled: Bool, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Image(systemName: systemName)
-                .font(.system(size: 24, weight: .bold))
-                .frame(width: 64, height: 64)
+            TonalIconButton(icon: "ic_kid_replay", label: "Replay narration") { vm.replayNarration() }
+
+            Button {
+                repository.setNarrationEnabled(!narrationOn)
+            } label: {
+                Image(narrationOn ? "ic_kid_listen" : "ic_kid_mute")
+                    .renderingMode(.template)
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 24, height: 24)
+                    .frame(width: 52, height: 52)
+            }
+            .buttonStyle(.plain)
+            .background(Color.themeSecondaryContainer)
+            .foregroundStyle(Color.themeOnSecondaryContainer)
+            .clipShape(Circle())
+            .accessibilityLabel("Auto narration")
+            .accessibilityValue(narrationOn ? "On" : "Off")
+            .accessibilityAddTraits(narrationOn ? [.isButton, .isSelected] : .isButton)
+
+            Button {
+                vm.goNext()
+            } label: {
+                Text(vm.isLastPage ? "Earn badge!" : "Next page")
+                    .font(.heroBodyLarge.weight(.bold))
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity, minHeight: 56)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 8)
+            }
+            .buttonStyle(.plain)
+            .background(Color.heroGreen)
+            .foregroundStyle(Color.white)
+            .clipShape(Capsule())
+            .accessibilityLabel(vm.isLastPage ? "Earn badge" : "Next page")
         }
-        .buttonStyle(.plain)
-        .background(Color.themeSecondaryContainer)
-        .foregroundStyle(Color.themeOnSecondaryContainer)
-        .clipShape(Circle())
-        .opacity(enabled ? 1 : 0.38)
-        .disabled(!enabled)
-        .accessibilityLabel(label)
+        .padding(.horizontal, 8)
+        .padding(.top, 4)
+        .padding(.bottom, 8)
+        .background(Color.themeBackground)
     }
 }
 
