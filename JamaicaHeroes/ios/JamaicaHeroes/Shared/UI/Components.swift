@@ -93,11 +93,7 @@ public struct TonalIconButton: View {
 
     public var body: some View {
         Button(action: action) {
-            Image(icon)
-                .renderingMode(.template)
-                .resizable()
-                .aspectRatio(contentMode: .fit)
-                .frame(width: 24, height: 24)
+            KidIcon(icon, size: 24)
                 .frame(width: 52, height: 52)
         }
         .buttonStyle(.plain)
@@ -206,6 +202,71 @@ public struct BigEmojiView: View {
             .font(.system(size: size))
             .multilineTextAlignment(.center)
             .accessibilityHidden(true)
+    }
+}
+
+/// Kid icon drawn natively from the Android vector paths (24x24 viewport,
+/// 1.9 stroke, round caps/joins) — no asset-catalog dependency, so these
+/// always render. Replaces Image("ic_kid_*") which shipped empty.
+public struct KidIcon: View {
+    public let name: String
+    public var size: CGFloat = 24
+
+    public init(_ name: String, size: CGFloat = 24) {
+        self.name = name
+        self.size = size
+    }
+
+    public var body: some View {
+        Path { p in build(&p) }
+            .stroke(style: StrokeStyle(lineWidth: max(1.5, 1.9 * size / 24), lineCap: .round, lineJoin: .round))
+            .frame(width: size, height: size)
+    }
+
+    private func build(_ p: inout Path) {
+        func s(_ v: CGFloat) -> CGFloat { v * size / 24 }
+        func pt(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: s(x), y: s(y)) }
+        func move(_ x: CGFloat, _ y: CGFloat) { p.move(to: pt(x, y)) }
+        func line(_ x: CGFloat, _ y: CGFloat) { p.addLine(to: pt(x, y)) }
+        switch name {
+        case "ic_kid_back":
+            move(20, 12); line(4, 12)
+            move(10, 6); line(4, 12); line(10, 18)
+        case "ic_kid_next":
+            move(4, 12); line(20, 12)
+            move(14, 6); line(20, 12); line(14, 18)
+        case "ic_kid_star":
+            move(12, 3); line(14.8, 8.7); line(21, 9.6); line(16.5, 14); line(17.6, 20.2); line(12, 17.3); line(6.4, 20.2); line(7.5, 14); line(3, 9.6); line(9.2, 8.7); line(12, 3)
+        case "ic_kid_settings":
+            p.addEllipse(in: CGRect(x: s(8.5), y: s(8.5), width: s(7), height: s(7)))
+            move(10, 3); line(14, 3); line(14.6, 5.6); line(16.1, 6.5); line(18.7, 5.8); line(20.7, 9.2); line(18.8, 11); line(18.8, 13); line(20.7, 14.8); line(18.7, 18.2); line(16.1, 17.5); line(14.6, 18.4); line(14, 21); line(10, 21); line(9.4, 18.4); line(7.9, 17.5); line(5.3, 18.2); line(3.3, 14.8); line(5.2, 13); line(5.2, 11); line(3.3, 9.2); line(5.3, 5.8); line(7.9, 6.5); line(9.4, 5.6); line(10, 3)
+        case "ic_kid_listen":
+            move(11, 5); line(6, 9); line(3, 9); line(3, 15); line(6, 15); line(11, 19); line(11, 5)
+            move(15, 9); p.addCurve(to: pt(15, 15), control1: pt(17, 10.5), control2: pt(17, 13.5))
+            move(18, 6); p.addCurve(to: pt(18, 18), control1: pt(22, 9), control2: pt(22, 15))
+        case "ic_kid_mute":
+            move(11, 5); line(6, 9); line(3, 9); line(3, 15); line(6, 15); line(11, 19); line(11, 5)
+            move(15, 9); line(21, 15)
+            move(21, 9); line(15, 15)
+        case "ic_kid_replay":
+            move(11, 3); line(7, 7); line(11, 11)
+            move(7, 7); line(13, 7)
+            p.addArc(center: pt(13, 14), radius: s(7), startAngle: Angle(degrees: -90), endAngle: Angle(degrees: 180), clockwise: true)
+        case "ic_kid_captions":
+            p.addRoundedRect(in: CGRect(x: s(3), y: s(5), width: s(18), height: s(14)), cornerSize: CGSize(width: s(1), height: s(1)))
+            move(10, 10); line(7, 10); line(7, 14); line(10, 14)
+            move(17, 10); line(14, 10); line(14, 14); line(17, 14)
+        case "ic_kid_captions_off":
+            move(8, 5); line(20, 5); p.addQuadCurve(to: pt(21, 6), control: pt(21, 5))
+            line(21, 17)
+            move(16, 19); line(4, 19); p.addQuadCurve(to: pt(3, 18), control: pt(3, 19))
+            line(3, 8)
+            move(17, 10); line(14, 10); line(14, 12)
+            move(10, 14); line(7, 14); line(7, 11)
+            move(3, 3); line(21, 21)
+        default:
+            move(4, 5); line(20, 5); line(20, 19); line(4, 19); line(4, 5)
+        }
     }
 }
 

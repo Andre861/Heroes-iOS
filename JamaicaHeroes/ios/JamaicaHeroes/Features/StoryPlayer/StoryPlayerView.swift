@@ -145,11 +145,7 @@ public struct StoryPlayerView: View {
                     Button {
                         repository.setCaptionsEnabled(!repository.captionsEnabled)
                     } label: {
-                        Image(repository.captionsEnabled ? "ic_kid_captions" : "ic_kid_captions_off")
-                            .renderingMode(.template)
-                            .resizable()
-                            .aspectRatio(contentMode: .fit)
-                            .frame(width: 24, height: 24)
+                        KidIcon(repository.captionsEnabled ? "ic_kid_captions" : "ic_kid_captions_off", size: 24)
                             .frame(width: 48, height: 48)
                     }
                     .buttonStyle(.plain)
@@ -219,11 +215,7 @@ public struct StoryPlayerView: View {
             Button {
                 repository.setNarrationEnabled(!narrationOn)
             } label: {
-                Image(narrationOn ? "ic_kid_listen" : "ic_kid_mute")
-                    .renderingMode(.template)
-                    .resizable()
-                    .aspectRatio(contentMode: .fit)
-                    .frame(width: 24, height: 24)
+                KidIcon(narrationOn ? "ic_kid_listen" : "ic_kid_mute", size: 26)
                     .frame(width: 52, height: 52)
             }
             .buttonStyle(.plain)

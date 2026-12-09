@@ -87,25 +87,23 @@ public struct HeroListView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityAddTraits(.isHeader)
             Button { router.openRewards() } label: {
-                Image("ic_kid_star")
-                    .renderingMode(.template)
-                    .resizable()
-                    .aspectRatio(contentMode: .fit)
-                    .frame(width: 24, height: 24)
+                KidIcon("ic_kid_star", size: 26)
                     .frame(width: 48, height: 48)
+                    .background(Color.themeSecondaryContainer)
+                    .clipShape(Circle())
             }
             .buttonStyle(.plain)
             .foregroundStyle(Color.themePrimary)
             .accessibilityLabel("My badges")
+            .accessibilityValue("\(repository.progress.completedCount) of \(heroes.count) badges earned")
             Button { router.openSettings() } label: {
-                Image("ic_kid_settings")
-                    .renderingMode(.template)
-                    .resizable()
-                    .aspectRatio(contentMode: .fit)
-                    .frame(width: 24, height: 24)
+                KidIcon("ic_kid_settings", size: 26)
                     .frame(width: 48, height: 48)
+                    .background(Color.themeSecondaryContainer)
+                    .clipShape(Circle())
             }
             .buttonStyle(.plain)
+            .foregroundStyle(Color.themeOnSurface)
             .accessibilityLabel("Grown-ups: settings")
         }
         .padding(.leading, 16)
