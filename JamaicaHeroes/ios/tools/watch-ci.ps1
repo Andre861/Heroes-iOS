@@ -1,5 +1,5 @@
 ﻿$ErrorActionPreference = "Continue"
-$runId = "48375762573"
+$runId = "48381175704"
 $deadline = (Get-Date).AddMinutes(55)
 while ((Get-Date) -lt $deadline) {
   $j = gh run view $runId --repo Andre861/Heroes-iOS --json status,conclusion 2>$null | ConvertFrom-Json
@@ -12,3 +12,5 @@ New-Item -ItemType Directory -Force $dest | Out-Null
 gh run download $runId --repo Andre861/Heroes-iOS -n JamaicaHeroes-unsigned-ipa -D $dest
 Get-ChildItem $dest | ForEach-Object { Write-Output "ARTIFACT $($_.FullName) $($_.Length)" }
 Write-Output "IPA_READY"
+
+
