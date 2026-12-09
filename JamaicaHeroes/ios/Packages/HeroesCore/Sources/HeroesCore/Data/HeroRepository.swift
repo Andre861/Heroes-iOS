@@ -9,7 +9,7 @@ import Observation
 public final class HeroRepository {
     public let heroes: [Hero] = HeroesRoster.all
 
-    public var progress: Progress
+    public var progress: StoryProgress
     public var language: StoryLanguage
     public var captionsEnabled: Bool
     public var narrationEnabled: Bool
@@ -62,6 +62,6 @@ public final class HeroRepository {
 
     public func resetProgress() {
         store.resetProgress()
-        progress = Progress()
+        progress = StoryProgress()
     }
 }

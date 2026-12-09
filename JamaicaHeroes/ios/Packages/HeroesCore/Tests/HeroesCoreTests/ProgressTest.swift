@@ -3,7 +3,7 @@ import XCTest
 
 final class ProgressTest: XCTestCase {
     func testFreshProgressReportsZeroPercentAndNoBadges() {
-        let progress = Progress()
+        let progress = StoryProgress()
         XCTAssertEqual(0, progress.completedCount)
         XCTAssertEqual(0, progress.percent)
         XCTAssertFalse(progress.allComplete)
@@ -12,21 +12,21 @@ final class ProgressTest: XCTestCase {
     }
 
     func testMarkSeenDoesNotAwardABadge() {
-        let progress = Progress().markingSeen("nanny")
+        let progress = StoryProgress().markingSeen("nanny")
         XCTAssertTrue(progress.isSeen("nanny"))
         XCTAssertFalse(progress.isCompleted("nanny"))
         XCTAssertEqual(0, progress.completedCount)
     }
 
     func testMarkCompletedAwardsABadgeAndMarksTheHeroSeen() {
-        let progress = Progress().markingCompleted("nanny")
+        let progress = StoryProgress().markingCompleted("nanny")
         XCTAssertTrue(progress.isSeen("nanny"))
         XCTAssertTrue(progress.isCompleted("nanny"))
         XCTAssertEqual(1, progress.completedCount)
     }
 
     func testPercentRoundsDownAcrossTheRoster() {
-        var progress = Progress()
+        var progress = StoryProgress()
         progress = progress.markingCompleted("nanny")
         // 1 of 7 == 14 percent with integer division
         XCTAssertEqual(14, progress.percent)
@@ -38,7 +38,7 @@ final class ProgressTest: XCTestCase {
     }
 
     func testCompletingAllSevenUnlocksTheParade() {
-        var progress = Progress()
+        var progress = StoryProgress()
         for id in ["nanny", "sharpe", "garvey", "gordon", "bogle", "manley", "bustamante"] {
             progress = progress.markingCompleted(id)
         }
@@ -49,7 +49,7 @@ final class ProgressTest: XCTestCase {
     }
 
     func testUnknownHeroIdsNeverInflateTheCompletedCount() {
-        let progress = Progress().markingCompleted("napoleon")
+        let progress = StoryProgress().markingCompleted("napoleon")
         XCTAssertEqual(0, progress.completedCount)
     }
 }

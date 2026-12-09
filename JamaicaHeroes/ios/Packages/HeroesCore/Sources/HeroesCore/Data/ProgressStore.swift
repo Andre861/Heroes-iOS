@@ -4,7 +4,7 @@ import Foundation
 /// across app launches. Backed by UserDefaults on iOS (parity with Android
 /// DataStore Preferences).
 public protocol ProgressStore: Sendable {
-    func loadProgress() -> Progress
+    func loadProgress() -> StoryProgress
     func loadLanguage() -> StoryLanguage
     func loadCaptionsEnabled() -> Bool
     func loadNarrationEnabled() -> Bool
@@ -43,8 +43,8 @@ public final class UserDefaultsProgressStore: ProgressStore, @unchecked Sendable
         ])
     }
 
-    public func loadProgress() -> Progress {
-        Progress(
+    public func loadProgress() -> StoryProgress {
+        StoryProgress(
             completedIds: Set(defaults.stringArray(forKey: Keys.completed) ?? []),
             seenIds: Set(defaults.stringArray(forKey: Keys.seen) ?? [])
         )

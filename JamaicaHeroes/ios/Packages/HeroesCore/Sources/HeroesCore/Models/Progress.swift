@@ -4,7 +4,7 @@ import Foundation
 ///
 /// - completedIds: heroes whose story was listened to all the way to the last page
 /// - seenIds: heroes whose story was opened at least once
-public struct Progress: Equatable, Sendable {
+public struct StoryProgress: Equatable, Sendable {
     public let completedIds: Set<String>
     public let seenIds: Set<String>
 
@@ -33,15 +33,15 @@ public struct Progress: Equatable, Sendable {
         seenIds.contains(heroId)
     }
 
-    public func markingSeen(_ heroId: String) -> Progress {
-        Progress(
+    public func markingSeen(_ heroId: String) -> StoryProgress {
+        StoryProgress(
             completedIds: completedIds,
             seenIds: seenIds.union([heroId])
         )
     }
 
-    public func markingCompleted(_ heroId: String) -> Progress {
-        Progress(
+    public func markingCompleted(_ heroId: String) -> StoryProgress {
+        StoryProgress(
             completedIds: completedIds.union([heroId]),
             seenIds: seenIds.union([heroId])
         )
